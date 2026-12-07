@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+---
+name: novaos
+description: NovaOS - a custom controller-first gaming OS
+base-image: ghcr.io/ublue-os/bazzite-deck
+image-version: stable
+platforms:
+  - linux/amd64
+modules: []

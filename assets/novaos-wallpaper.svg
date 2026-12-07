@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#090d1b"/>
+    <stop offset=".55" stop-color="#151331"/>
+    <stop offset="1" stop-color="#071b2c"/>
+  </linearGradient>
+  <radialGradient id="glow">
+    <stop offset="0" stop-color="#7657ff" stop-opacity=".5"/>
+    <stop offset="1" stop-color="#7657ff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#9c8cff"/><stop offset="1" stop-color="#4de0d0"/>
+  </linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<circle cx="1450" cy="300" r="620" fill="url(#glow)"/>
+<path d="M0 820 Q500 650 950 850 T1920 760 V1080 H0Z" fill="#10152c" opacity=".8"/>
+<path d="M0 900 Q500 740 950 930 T1920 840" fill="none" stroke="#5c55c9" stroke-opacity=".22" stroke-width="3"/>
+<g transform="translate(150 390)">
+  <path d="M0 180 L105 0 H155 L260 180 H202 L130 53 L58 180Z" fill="url(#mark)"/>
+  <path d="M92 180 L130 113 L168 180Z" fill="#0c1227"/>
+  <text x="300" y="145" fill="#f4f3ff" font-family="Arial,sans-serif" font-size="112" font-weight="700" letter-spacing="8">NOVAOS</text>
+  <text x="307" y="205" fill="#a9accb" font-family="Arial,sans-serif" font-size="28" letter-spacing="9">PLAY WITHOUT LIMITS</text>
+</g>
+</svg>
