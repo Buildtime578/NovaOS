@@ -1,0 +1,26 @@
+
+name: Build NovaOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - recipe.yml
+      - .github/workflows/build.yml
+
+jobs:
+  bluebuild:
+    name: Build NovaOS image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - name: Build and publish image
+        uses: blue-build/github-action@v1
+        with:
+          recipe: recipe.yml
+          cosign_private_key: ${{ secrets.SIGNING_SECRET }}
+          registry_token: ${{ github.token }}
