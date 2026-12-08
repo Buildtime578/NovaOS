@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - recipe.yml
+      - recipes/recipe.yml
       - .github/workflows/build.yml
 
 jobs:
@@ -21,6 +22,30 @@ jobs:
       - name: Build and publish image
         uses: blue-build/github-action@v1
         with:
-          recipe: recipe.yml
+          recipe: recipes/recipe.yml
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
           registry_token: ${{ github.token }}
+          pr_event_number: ${{ github.event.number }}
+
+  generate-iso:
+    name: Generate NovaOS ISO
+    needs: bluebuild
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install BlueBuild CLI
+        run: |
+          curl -L https://github.com/blue-build/cli/releases/latest/download/bluebuild-linux-x86_64 -o bluebuild
+          chmod +x bluebuild
+          sudo mv bluebuild /usr/local/bin/bluebuild
+
+      - name: Generate ISO
+        run: |
+          sudo bluebuild generate-iso \
+            --iso-name NovaOS.iso \
+            image ghcr.io/buildtime578/novaos:latest
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaOS-ISO
+          path: NovaOS.iso
