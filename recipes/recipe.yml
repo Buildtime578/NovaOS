@@ -1,0 +1,8 @@
+
+# NovaOS - BlueBuild recipe
+name: novaos
+description: A custom gaming-focused Linux operating system.
+base-image: ghcr.io/ublue-os/bazzite-deck
+image-version: stable
+
+modules: []
