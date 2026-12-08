@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - recipe.yml
-      - recipe.yml
+      - recipes/recipe.yml
       - .github/workflows/build.yml
 
 jobs:
@@ -34,14 +34,13 @@ jobs:
     steps:
       - name: Install BlueBuild CLI
         run: |
-          curl -L https://github.com/blue-build/cli/releases/latest/download/bluebuild-linux-x86_64 -o bluebuild
-          chmod +x bluebuild
-          sudo mv bluebuild /usr/local/bin/bluebuild
+          docker run --pull always --rm ghcr.io/blue-build/cli:latest-installer | bash
 
       - name: Generate ISO
         run: |
           sudo bluebuild generate-iso \
             --iso-name NovaOS.iso \
+            --output-dir "$GITHUB_WORKSPACE" \
             image ghcr.io/buildtime578/novaos:latest
 
       - name: Upload ISO
