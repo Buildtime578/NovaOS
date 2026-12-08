@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - recipe.yml
-      - recipes/recipe.yml
+      - recipe.yml
       - .github/workflows/build.yml
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
       - name: Build and publish image
         uses: blue-build/github-action@v1
         with:
-          recipe: recipes/recipe.yml
+          recipe: recipe.yml
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
